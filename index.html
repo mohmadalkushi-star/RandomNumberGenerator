@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Number Generator</title>
+    <style>
+     body{
+        font-family: Arial, Helvetica, sans-serif;
+        text-align: center;
+        background: #f4f4f9;
+        margin-top: 100px;
+     }
+     input{
+        padding: 8px;
+        margin: 5px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+     }
+     button{
+        padding: 10px 20px;
+         background: #4CAF50;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+     }
+     button:hover {
+      background: #45a049;
+    }
+
+     #result {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #333;
+    }
+    </style>
+</head>
+<body>
+    <h2>مولد الارقام العشوائية</h2>
+    <input type="number" id="min" placeholder="الحد الادنى">
+    <input type="number" id="max" placeholder="الحد الاقصى">
+    <br>
+    <button onclick="generateNumber()">توليد</button>
+    <p id="result"></p>
+    <script>
+        function generateNumber(){
+            let min = document.getElementById('min').value;
+            let max = document.getElementById('max').value;
+            let result = document.getElementById('result');
+            if(min === "" || max === ""){
+                result.textContent = "الرجاء ادخال القيمتين! ";
+                return;
+            }
+            min = parseInt(min);
+            max = parseInt(max);
+
+            if(min > max){
+                result.textContent = "الحد الادنى يجب ان يكون اصغر من الحد الاقصى";
+                return;
+            }
+            let randomNumber = Math.floor(Math.random() * (max - min + 1)) + min;
+            result.textContent = `الرقم العشوائي هو ${randomNumber}`;
+        }
+    </script>
+</body>
+
+</html>
